@@ -11,7 +11,7 @@
 class Conta {
 private:
     double saldo_;  // Só a própria classe Conta pode acessar
-    
+
 public:
     void depositar(double valor) {
         saldo_ += valor;  // OK - estamos dentro da classe
@@ -34,7 +34,7 @@ int main() {
 class Animal {
 protected:
     int idade_;  // Classes derivadas podem acessar
-    
+
 public:
     Animal(int i) : idade_(i) {}
 };
@@ -42,7 +42,7 @@ public:
 class Cachorro : public Animal {
 public:
     Cachorro(int i) : Animal(i) {}
-    
+
     void mostrarIdade() {
         cout << idade_;  // OK - herda e pode acessar protected
     }
@@ -64,7 +64,7 @@ int main() {
 class Pessoa {
 public:
     string nome;  // Qualquer um pode acessar
-    
+
     void falar() {  // Método público
         cout << "Olá!";
     }
@@ -100,7 +100,7 @@ int main() {
 class MinhaClasse {
     int x;  // private por padrão
     int y;  // private por padrão
-    
+
 public:
     int z;  // precisa declarar public
 };
@@ -118,7 +118,7 @@ int main() {
 struct MinhaStruct {
     int x;  // public por padrão
     int y;  // public por padrão
-    
+
 private:
     int z;  // precisa declarar private
 };
@@ -159,7 +159,7 @@ struct Cor {
 class ContaBancaria {
 private:
     double saldo_;
-    
+
 public:
     void depositar(double valor);
     void sacar(double valor);
@@ -193,4 +193,7 @@ struct B {
 };
 ```
 
-**Conclusão**: `struct` e `class` são **quase idênticos** em C++. A única diferença real é o padrão de visibilidade. Use `struct` para dados simples e `class` para objetos com comportamento e encapsulamento.
+**Conclusão**: `struct` e `class` são **quase idênticos** em
+C++. A única diferença real é o padrão de visibilidade. Use
+`struct` para dados simples e `class` para objetos com
+comportamento e encapsulamento.
